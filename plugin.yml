@@ -1,0 +1,17 @@
+name: DShop
+version: 1.0
+main: vn.dshop.DShop
+api-version: '1.21'
+softdepend: [Vault]
+commands:
+  dshop:
+    description: Mo DonutSMP Shop
+    aliases: [ds]
+  dshards:
+    description: Xem / quan ly shard
+    aliases: [dshard]
+permissions:
+  dshop.use:
+    default: true
+  dshop.admin:
+    default: op

@@ -1,0 +1,175 @@
+# =====================================================
+#   DShop - DonutSMP Style Shop  |  Paper 1.21.10
+#   Lenh: /dshop  |  /dshards
+# =====================================================
+
+messages:
+  prefix: "&8[&6DShop&8] &r"
+  bought:    "&aMua thanh cong &f{name} &avoi gia &e{price}"
+  sold:      "&aBan thanh cong &f{name} &a+&e{price}"
+  no-money:  "&cKhong du tien! Can: &e{price}"
+  no-shards: "&cKhong du shard! Can: &d{price} shard"
+  no-vault:  "&cServer chua co Economy plugin!"
+  full-inv:  "&eTui day! Item da roi xuong dat."
+  no-item:   "&cBan khong co vat pham nay!"
+  not-enough:"&cKhong du so luong de ban!"
+  shard-earn:"&d+{amount} shard"
+
+shard-earn:
+  enabled: true
+  interval-minutes: 5
+  amount: 1
+
+# ── MAIN MENU (27 slots, giong DonutSMP) ──────────────
+# Layout:
+#  Row 0 (0-8):   glass filler
+#  Row 1 (9-17):  icons category   <-- chinh o day
+#  Row 2 (18-26): glass filler + shard bal slot 26
+#
+# Slot trong row 1: 9=col0 ... 17=col8
+# DonutSMP: Nether=11, Gear=12, Food=13, Shard=14, Block=15
+# (chinh theo y thich)
+
+menu:
+  title: "SHOP"
+  categories:
+    nether:  { slot: 11, icon: NETHER_WART_BLOCK,  name: "NETHER",     lore: "Click to view the nether shop" }
+    gear:    { slot: 12, icon: TOTEM_OF_UNDYING,   name: "GEAR",       lore: "Click to view the gear shop" }
+    food:    { slot: 13, icon: COOKED_BEEF,         name: "FOOD",       lore: "Click to view the food shop" }
+    shards:  { slot: 14, icon: AMETHYST_SHARD,      name: "SHARD SHOP", lore: "Click to view the shard shop" }
+    blocks:  { slot: 15, icon: GRASS_BLOCK,         name: "BLOCKS",     lore: "Click to view the blocks shop" }
+
+# ── CATEGORIES ────────────────────────────────────────
+categories:
+
+  blocks:
+    title: "BLOCKS"
+    items:
+      - { material: STONE,          price-buy: 5,     price-sell: 2,   amount: 64 }
+      - { material: COBBLESTONE,    price-buy: 3,     price-sell: 1,   amount: 64 }
+      - { material: DIRT,           price-buy: 2,     price-sell: 1,   amount: 64 }
+      - { material: SAND,           price-buy: 4,     price-sell: 2,   amount: 64 }
+      - { material: GRAVEL,         price-buy: 3,     price-sell: 1,   amount: 64 }
+      - { material: OAK_LOG,        price-buy: 8,     price-sell: 4,   amount: 64 }
+      - { material: SPRUCE_LOG,     price-buy: 8,     price-sell: 4,   amount: 64 }
+      - { material: BIRCH_LOG,      price-buy: 8,     price-sell: 4,   amount: 64 }
+      - { material: JUNGLE_LOG,     price-buy: 10,    price-sell: 5,   amount: 64 }
+      - { material: ACACIA_LOG,     price-buy: 8,     price-sell: 4,   amount: 64 }
+      - { material: DARK_OAK_LOG,   price-buy: 10,    price-sell: 5,   amount: 64 }
+      - { material: GLASS,          price-buy: 10,    price-sell: 3,   amount: 64 }
+      - { material: OBSIDIAN,       price-buy: 50,    price-sell: 20,  amount: 16 }
+      - { material: DEEPSLATE,      price-buy: 8,     price-sell: 3,   amount: 64 }
+      - { material: TUFF,           price-buy: 6,     price-sell: 2,   amount: 64 }
+      - { material: DIORITE,        price-buy: 5,     price-sell: 2,   amount: 64 }
+      - { material: GRANITE,        price-buy: 5,     price-sell: 2,   amount: 64 }
+      - { material: ANDESITE,       price-buy: 5,     price-sell: 2,   amount: 64 }
+      - { material: WHITE_WOOL,     price-buy: 5,     price-sell: 2,   amount: 64 }
+      - { material: IRON_BLOCK,     price-buy: 500,   price-sell: 200, amount: 1  }
+      - { material: GOLD_BLOCK,     price-buy: 800,   price-sell: 300, amount: 1  }
+      - { material: DIAMOND_BLOCK,  price-buy: 5000,  price-sell: 2000,amount: 1  }
+      - { material: EMERALD_BLOCK,  price-buy: 3000,  price-sell: 1000,amount: 1  }
+
+  nether:
+    title: "NETHER"
+    items:
+      - { material: NETHERRACK,         price-buy: 2,    price-sell: 1,   amount: 64 }
+      - { material: SOUL_SAND,          price-buy: 15,   price-sell: 5,   amount: 64 }
+      - { material: SOUL_SOIL,          price-buy: 15,   price-sell: 5,   amount: 64 }
+      - { material: NETHER_BRICKS,      price-buy: 10,   price-sell: 4,   amount: 64 }
+      - { material: NETHER_WART,        price-buy: 20,   price-sell: 8,   amount: 32 }
+      - { material: BLAZE_ROD,          price-buy: 100,  price-sell: 40,  amount: 16 }
+      - { material: BLAZE_POWDER,       price-buy: 60,   price-sell: 25,  amount: 32 }
+      - { material: GHAST_TEAR,         price-buy: 150,  price-sell: 60,  amount: 8  }
+      - { material: MAGMA_CREAM,        price-buy: 50,   price-sell: 20,  amount: 32 }
+      - { material: QUARTZ,             price-buy: 15,   price-sell: 6,   amount: 64 }
+      - { material: QUARTZ_BLOCK,       price-buy: 50,   price-sell: 20,  amount: 32 }
+      - { material: GLOWSTONE,          price-buy: 30,   price-sell: 12,  amount: 32 }
+      - { material: GLOWSTONE_DUST,     price-buy: 10,   price-sell: 4,   amount: 64 }
+      - { material: MAGMA_BLOCK,        price-buy: 20,   price-sell: 8,   amount: 32 }
+      - { material: BASALT,             price-buy: 5,    price-sell: 2,   amount: 64 }
+      - { material: BLACKSTONE,         price-buy: 6,    price-sell: 2,   amount: 64 }
+      - { material: CRIMSON_STEM,       price-buy: 10,   price-sell: 4,   amount: 64 }
+      - { material: WARPED_STEM,        price-buy: 10,   price-sell: 4,   amount: 64 }
+      - { material: SHROOMLIGHT,        price-buy: 40,   price-sell: 15,  amount: 16 }
+      - { material: ANCIENT_DEBRIS,     price-buy: 5000, price-sell: 2000,amount: 1  }
+      - { material: NETHERITE_SCRAP,    price-buy: 2000, price-sell: 800, amount: 1  }
+      - { material: NETHERITE_INGOT,    price-buy: 8000, price-sell: 3000,amount: 1  }
+
+  gear:
+    title: "GEAR"
+    items:
+      - { material: IRON_SWORD,             price-buy: 300,   amount: 1 }
+      - { material: IRON_AXE,               price-buy: 300,   amount: 1 }
+      - { material: IRON_PICKAXE,           price-buy: 300,   amount: 1 }
+      - { material: IRON_SHOVEL,            price-buy: 200,   amount: 1 }
+      - { material: IRON_HELMET,            price-buy: 350,   amount: 1 }
+      - { material: IRON_CHESTPLATE,        price-buy: 500,   amount: 1 }
+      - { material: IRON_LEGGINGS,          price-buy: 450,   amount: 1 }
+      - { material: IRON_BOOTS,             price-buy: 300,   amount: 1 }
+      - { material: DIAMOND_SWORD,          price-buy: 2000,  amount: 1 }
+      - { material: DIAMOND_AXE,            price-buy: 2000,  amount: 1 }
+      - { material: DIAMOND_PICKAXE,        price-buy: 2000,  amount: 1 }
+      - { material: DIAMOND_SHOVEL,         price-buy: 1500,  amount: 1 }
+      - { material: DIAMOND_HELMET,         price-buy: 2500,  amount: 1 }
+      - { material: DIAMOND_CHESTPLATE,     price-buy: 3500,  amount: 1 }
+      - { material: DIAMOND_LEGGINGS,       price-buy: 3000,  amount: 1 }
+      - { material: DIAMOND_BOOTS,          price-buy: 2000,  amount: 1 }
+      - { material: BOW,                    price-buy: 500,   amount: 1 }
+      - { material: CROSSBOW,               price-buy: 700,   amount: 1 }
+      - { material: ARROW,                  price-buy: 100,   price-sell: 30, amount: 64 }
+      - { material: SHIELD,                 price-buy: 400,   amount: 1 }
+      - { material: TRIDENT,                price-buy: 2500,  amount: 1 }
+      - { material: TOTEM_OF_UNDYING,       price-buy: 15000, amount: 1 }
+      - { material: ENDER_PEARL,            price-buy: 300,   price-sell: 100, amount: 16 }
+      - { material: GOLDEN_APPLE,           price-buy: 500,   price-sell: 100, amount: 8  }
+      - { material: ENCHANTED_GOLDEN_APPLE, price-buy: 5000,  amount: 1 }
+      - { material: EXPERIENCE_BOTTLE,      price-buy: 50,    amount: 16 }
+      - { material: ELYTRA,                 price-buy: 20000, amount: 1 }
+
+  food:
+    title: "FOOD"
+    items:
+      - { material: BREAD,           price-buy: 10,  price-sell: 3,  amount: 64 }
+      - { material: COOKED_BEEF,     price-buy: 15,  price-sell: 5,  amount: 64 }
+      - { material: COOKED_PORKCHOP, price-buy: 15,  price-sell: 5,  amount: 64 }
+      - { material: COOKED_CHICKEN,  price-buy: 12,  price-sell: 4,  amount: 64 }
+      - { material: COOKED_MUTTON,   price-buy: 12,  price-sell: 4,  amount: 64 }
+      - { material: COOKED_RABBIT,   price-buy: 12,  price-sell: 4,  amount: 64 }
+      - { material: COOKED_SALMON,   price-buy: 10,  price-sell: 3,  amount: 64 }
+      - { material: COOKED_COD,      price-buy: 8,   price-sell: 2,  amount: 64 }
+      - { material: CAKE,            price-buy: 100, price-sell: 20, amount: 1  }
+      - { material: PUMPKIN_PIE,     price-buy: 20,  price-sell: 6,  amount: 32 }
+      - { material: COOKIE,          price-buy: 5,   price-sell: 1,  amount: 64 }
+      - { material: APPLE,           price-buy: 8,   price-sell: 2,  amount: 64 }
+      - { material: CARROT,          price-buy: 5,   price-sell: 2,  amount: 64 }
+      - { material: BAKED_POTATO,    price-buy: 8,   price-sell: 3,  amount: 64 }
+      - { material: BEETROOT,        price-buy: 5,   price-sell: 2,  amount: 64 }
+      - { material: GOLDEN_CARROT,   price-buy: 150, price-sell: 50, amount: 32 }
+      - { material: MUSHROOM_STEW,   price-buy: 30,  price-sell: 8,  amount: 16 }
+      - { material: SUGAR_CANE,      price-buy: 5,   price-sell: 2,  amount: 64 }
+      - { material: WHEAT,           price-buy: 5,   price-sell: 2,  amount: 64 }
+      - { material: MELON_SLICE,     price-buy: 5,   price-sell: 2,  amount: 64 }
+      - { material: PUMPKIN,         price-buy: 10,  price-sell: 4,  amount: 32 }
+
+  shards:
+    title: "SHARD SHOP"
+    items:
+      - { material: SPAWNER, entity: SKELETON,        name: "Skeleton Spawner",        price-buy: 400,  currency: shards }
+      - { material: SPAWNER, entity: ZOMBIE,           name: "Zombie Spawner",          price-buy: 400,  currency: shards }
+      - { material: SPAWNER, entity: CREEPER,          name: "Creeper Spawner",         price-buy: 500,  currency: shards }
+      - { material: SPAWNER, entity: BLAZE,            name: "Blaze Spawner",           price-buy: 700,  currency: shards }
+      - { material: SPAWNER, entity: PIG,              name: "Pig Spawner",             price-buy: 200,  currency: shards }
+      - { material: SPAWNER, entity: COW,              name: "Cow Spawner",             price-buy: 200,  currency: shards }
+      - { material: SPAWNER, entity: SHEEP,            name: "Sheep Spawner",           price-buy: 200,  currency: shards }
+      - { material: SPAWNER, entity: WITHER_SKELETON,  name: "Wither Skeleton Spawner", price-buy: 1000, currency: shards }
+      - { material: SPAWNER, entity: SPIDER,           name: "Spider Spawner",          price-buy: 300,  currency: shards }
+      - { material: SPAWNER, entity: CAVE_SPIDER,      name: "Cave Spider Spawner",     price-buy: 350,  currency: shards }
+      - { material: SPAWNER, entity: ENDERMAN,         name: "Enderman Spawner",        price-buy: 800,  currency: shards }
+      - { material: SPAWNER, entity: MAGMA_CUBE,       name: "Magma Cube Spawner",      price-buy: 450,  currency: shards }
+      - { material: SPAWNER, entity: WITCH,            name: "Witch Spawner",           price-buy: 600,  currency: shards }
+      - { material: SPAWNER, entity: GUARDIAN,         name: "Guardian Spawner",        price-buy: 700,  currency: shards }
+      - { material: SPAWNER, entity: IRON_GOLEM,       name: "Iron Golem Spawner",      price-buy: 1500, currency: shards }
+      - { material: SHULKER_BOX,  name: "Shulker Box",  price-buy: 300,  currency: shards }
+      - { material: BEACON,       name: "Beacon",        price-buy: 5000, currency: shards }
+      - { material: DRAGON_EGG,   name: "Dragon Egg",    price-buy: 9999, currency: shards }
+      - { material: NETHER_STAR,  name: "Nether Star",   price-buy: 1500, currency: shards }
